@@ -49,7 +49,7 @@ export default function Footer() {
           <ul className="mt-4 space-y-3 text-sm text-cream-200">
             <li className="flex items-start gap-2.5">
               <Mail size={16} className="mt-0.5 text-accent-amber" aria-hidden="true" />
-              hello@thedoghouse.example
+              <a href="mailto:hellobythedoghouseofficial@gmail.com" className="hover:text-cream-50 hover:underline">hellobythedoghouseofficial@gmail.com</a>
             </li>
             <li className="flex items-start gap-2.5">
               <Phone size={16} className="mt-0.5 text-accent-amber" aria-hidden="true" />

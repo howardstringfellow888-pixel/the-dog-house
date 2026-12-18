@@ -19,8 +19,7 @@ const sections = [
     title: 'Feeding advice',
     intro:
       'Good nutrition is the foundation of a long, happy life. Feed your dog a balanced, age-appropriate diet and keep portions right for their size and activity level.',
-    image:
-      'https://images.unsplash.com/photo-1589924691995-28dc13e4b1d5?auto=format&fit=crop&w=900&q=70',
+    image: '/images/dogs/food-bowl.jpg',
     imageAlt: 'A dog bowl with healthy food',
     tips: [
       'Choose a complete and balanced food labeled by life stage (puppy, adult, senior).',
@@ -88,8 +87,7 @@ const sections = [
     title: 'Basic training tips',
     intro:
       'Positive-reinforcement training builds trust, confidence, and a strong bond. Consistency and patience beat punishment every time.',
-    image:
-      'https://images.unsplash.com/photo-1525253087136-7fca5f7b6bb5?auto=format&fit=crop&w=900&q=70',
+    image: '/images/dogs/training.jpg',
     imageAlt: 'A dog during training',
     tips: [
       'Use treats, praise, and play — reward the behavior you want, immediately.',

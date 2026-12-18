@@ -88,7 +88,7 @@ export default function About() {
                 <ul className="mt-8 space-y-4 text-sm text-cream-100">
                   <li className="flex items-center gap-3">
                     <Mail size={18} className="text-accent-amber" aria-hidden="true" />
-                    hello@thedoghouse.example
+                    <a href="mailto:hellobythedoghouseofficial@gmail.com" className="hover:text-cream-50 hover:underline">hellobythedoghouseofficial@gmail.com</a>
                   </li>
                   <li className="flex items-center gap-3">
                     <Phone size={18} className="text-accent-amber" aria-hidden="true" />
