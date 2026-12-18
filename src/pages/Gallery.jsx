@@ -3,7 +3,7 @@ import { Camera, X, Filter } from 'lucide-react';
 import Reveal from '../components/Reveal.jsx';
 import { GALLERY_IMAGES, breeds } from '../data/breeds.js';
 
-const FALLBACK_IMG = 'https://placedog.net/show/id/fallback';
+const FALLBACK_IMG = '/images/dogs/placeholder.jpg';
 
 export default function Gallery() {
   const [filter, setFilter] = useState('all');

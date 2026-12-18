@@ -1,8 +1,3 @@
-const img = (id) =>
-  `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=900&q=70`;
-
-export const imgForBreed = (slug) => `https://placedog.net/show/id/${slug}`;
-
 export const SIZES = ['Toy', 'Small', 'Medium', 'Large', 'Giant'];
 
 export const TEMPERAMENTS = [
@@ -18,11 +13,32 @@ export const TEMPERAMENTS = [
   'Quiet',
 ];
 
+export const breedImages = {
+  'labrador-retriever': '/images/dogs/labrador-retriever.jpg',
+  'golden-retriever': '/images/dogs/golden-retriever.jpg',
+  'german-shepherd': '/images/dogs/german-shepherd.jpg',
+  'french-bulldog': '/images/dogs/french-bulldog.jpg',
+  'poodle': '/images/dogs/poodle.jpg',
+  'beagle': '/images/dogs/beagle.jpg',
+  'dachshund': '/images/dogs/dachshund.jpg',
+  'bulldog': '/images/dogs/bulldog.jpg',
+  'border-collie': '/images/dogs/border-collie.jpg',
+  'siberian-husky': '/images/dogs/siberian-husky.jpg',
+  'pembroke-welsh-corgi': '/images/dogs/pembroke-welsh-corgi.jpg',
+  'boxer': '/images/dogs/boxer.jpg',
+  'shih-tzu': '/images/dogs/shih-tzu.jpg',
+  'rottweiler': '/images/dogs/rottweiler.jpg',
+  'australian-shepherd': '/images/dogs/australian-shepherd.jpg',
+  'yorkshire-terrier': '/images/dogs/yorkshire-terrier.jpg',
+};
+
+export const imgForBreed = (slug) => breedImages[slug] || '/images/dogs/placeholder.jpg';
+
 export const breeds = [
   {
     slug: 'labrador-retriever',
     name: 'Labrador Retriever',
-    photo: img('1552053831-71594a27632d'),
+    photo: breedImages['labrador-retriever'],
     size: 'Large',
     temperament: ['Gentle', 'Playful', 'Loyal', 'Family-friendly', 'Smart'],
     lifespan: '10-12 years',
@@ -41,7 +57,7 @@ export const breeds = [
   {
     slug: 'golden-retriever',
     name: 'Golden Retriever',
-    photo: img('1583511655857-d19b40a7a54e'),
+    photo: breedImages['golden-retriever'],
     size: 'Large',
     temperament: ['Gentle', 'Playful', 'Loyal', 'Family-friendly', 'Smart'],
     lifespan: '10-12 years',
@@ -60,7 +76,7 @@ export const breeds = [
   {
     slug: 'german-shepherd',
     name: 'German Shepherd',
-    photo: img('1561037404-61cd46aa615b'),
+    photo: breedImages['german-shepherd'],
     size: 'Large',
     temperament: ['Loyal', 'Protective', 'Smart', 'Energetic'],
     lifespan: '9-13 years',
@@ -79,7 +95,7 @@ export const breeds = [
   {
     slug: 'french-bulldog',
     name: 'French Bulldog',
-    photo: img('1552519507-da3b142c6e3d'),
+    photo: breedImages['french-bulldog'],
     size: 'Small',
     temperament: ['Playful', 'Calm', 'Family-friendly', 'Gentle'],
     lifespan: '10-12 years',
@@ -98,7 +114,7 @@ export const breeds = [
   {
     slug: 'poodle',
     name: 'Poodle',
-    photo: imgForBreed('poodle'),
+    photo: breedImages['poodle'],
     size: 'Medium',
     temperament: ['Smart', 'Playful', 'Gentle', 'Quiet'],
     lifespan: '12-15 years',
@@ -117,7 +133,7 @@ export const breeds = [
   {
     slug: 'beagle',
     name: 'Beagle',
-    photo: img('1537151608828-ea2b11777ee8'),
+    photo: breedImages['beagle'],
     size: 'Small',
     temperament: ['Playful', 'Energetic', 'Family-friendly', 'Independent'],
     lifespan: '12-15 years',
@@ -136,7 +152,7 @@ export const breeds = [
   {
     slug: 'dachshund',
     name: 'Dachshund',
-    photo: imgForBreed('dachshund'),
+    photo: breedImages['dachshund'],
     size: 'Small',
     temperament: ['Playful', 'Loyal', 'Independent', 'Energetic'],
     lifespan: '12-16 years',
@@ -155,7 +171,7 @@ export const breeds = [
   {
     slug: 'bulldog',
     name: 'Bulldog',
-    photo: img('1558788353-f76d92427f16'),
+    photo: breedImages['bulldog'],
     size: 'Medium',
     temperament: ['Calm', 'Gentle', 'Loyal', 'Quiet'],
     lifespan: '8-10 years',
@@ -174,7 +190,7 @@ export const breeds = [
   {
     slug: 'border-collie',
     name: 'Border Collie',
-    photo: img('1518717758536-85ae29035b6d'),
+    photo: breedImages['border-collie'],
     size: 'Medium',
     temperament: ['Smart', 'Energetic', 'Loyal', 'Protective'],
     lifespan: '12-15 years',
@@ -193,7 +209,7 @@ export const breeds = [
   {
     slug: 'siberian-husky',
     name: 'Siberian Husky',
-    photo: imgForBreed('siberian-husky'),
+    photo: breedImages['siberian-husky'],
     size: 'Medium',
     temperament: ['Energetic', 'Independent', 'Playful', 'Loyal'],
     lifespan: '12-14 years',
@@ -212,7 +228,7 @@ export const breeds = [
   {
     slug: 'pembroke-welsh-corgi',
     name: 'Pembroke Welsh Corgi',
-    photo: img('1535930891776-0c2dfb7fda1a'),
+    photo: breedImages['pembroke-welsh-corgi'],
     size: 'Small',
     temperament: ['Playful', 'Smart', 'Energetic', 'Loyal'],
     lifespan: '12-15 years',
@@ -222,7 +238,7 @@ export const breeds = [
     description:
       'Corgis are short-legged royalty with the spirit of a cattle dog and the face of a fox. They herd everything - including the family - and they do it all with a famously cheerful wiggle.',
     facts: [
-      'The Queen\'s beloved breed for decades.',
+      "The Queen's beloved breed for decades.",
       'Herds by nipping at heels.',
       'Big-dog attitude in a small package.',
     ],
@@ -231,7 +247,7 @@ export const breeds = [
   {
     slug: 'boxer',
     name: 'Boxer',
-    photo: img('1560807707-8cc77767d783'),
+    photo: breedImages['boxer'],
     size: 'Large',
     temperament: ['Playful', 'Energetic', 'Protective', 'Loyal'],
     lifespan: '10-12 years',
@@ -250,7 +266,7 @@ export const breeds = [
   {
     slug: 'shih-tzu',
     name: 'Shih Tzu',
-    photo: img('1601758124510-52d02ddb7cbd'),
+    photo: breedImages['shih-tzu'],
     size: 'Toy',
     temperament: ['Calm', 'Gentle', 'Playful', 'Quiet'],
     lifespan: '10-18 years',
@@ -269,7 +285,7 @@ export const breeds = [
   {
     slug: 'rottweiler',
     name: 'Rottweiler',
-    photo: imgForBreed('rottweiler'),
+    photo: breedImages['rottweiler'],
     size: 'Large',
     temperament: ['Protective', 'Loyal', 'Calm', 'Smart'],
     lifespan: '9-10 years',
@@ -288,7 +304,7 @@ export const breeds = [
   {
     slug: 'australian-shepherd',
     name: 'Australian Shepherd',
-    photo: img('1587300003388-59208cc962cb'),
+    photo: breedImages['australian-shepherd'],
     size: 'Medium',
     temperament: ['Smart', 'Energetic', 'Loyal', 'Playful'],
     lifespan: '12-15 years',
@@ -307,7 +323,7 @@ export const breeds = [
   {
     slug: 'yorkshire-terrier',
     name: 'Yorkshire Terrier',
-    photo: imgForBreed('yorkshire-terrier'),
+    photo: breedImages['yorkshire-terrier'],
     size: 'Toy',
     temperament: ['Playful', 'Energetic', 'Loyal', 'Independent'],
     lifespan: '12-15 years',
@@ -330,28 +346,28 @@ export const getBreed = (slug) => breeds.find((b) => b.slug === slug);
 export const featuredBreeds = ['labrador-retriever', 'french-bulldog', 'german-shepherd', 'border-collie'];
 
 export const GALLERY_IMAGES = [
-  { src: imgForBreed('labrador-retriever'), breed: 'labrador-retriever', caption: 'Golden sunshine on the grass' },
-  { src: imgForBreed('golden-retriever'), breed: 'golden-retriever', caption: "A golden puppy's first adventure" },
-  { src: imgForBreed('german-shepherd'), breed: 'german-shepherd', caption: 'Watchful and alert' },
-  { src: imgForBreed('french-bulldog'), breed: 'french-bulldog', caption: 'The classic bat-ear grin' },
-  { src: imgForBreed('poodle'), breed: 'poodle', caption: 'Elegance in motion' },
-  { src: imgForBreed('beagle'), breed: 'beagle', caption: 'Nose to the ground' },
-  { src: imgForBreed('dachshund'), breed: 'dachshund', caption: 'Low rider on patrol' },
-  { src: imgForBreed('bulldog'), breed: 'bulldog', caption: 'Comfort is everything' },
-  { src: imgForBreed('border-collie'), breed: 'border-collie', caption: 'Eyes on the job' },
-  { src: imgForBreed('siberian-husky'), breed: 'siberian-husky', caption: 'Born for the trail' },
-  { src: imgForBreed('pembroke-welsh-corgi'), breed: 'pembroke-welsh-corgi', caption: 'Short legs, big heart' },
-  { src: imgForBreed('boxer'), breed: 'boxer', caption: 'Boxer joy, uncontained' },
-  { src: imgForBreed('shih-tzu'), breed: 'shih-tzu', caption: 'Imperial comfort' },
-  { src: imgForBreed('rottweiler'), breed: 'rottweiler', caption: 'Steady as stone' },
-  { src: imgForBreed('australian-shepherd'), breed: 'australian-shepherd', caption: 'The classic merle gaze' },
-  { src: imgForBreed('yorkshire-terrier'), breed: 'yorkshire-terrier', caption: 'Tiny and tenacious' },
-  { src: imgForBreed('labrador-retriever'), breed: 'labrador-retriever', caption: 'A pair of best friends' },
-  { src: imgForBreed('beagle'), breed: 'beagle', caption: 'Mid-run joy' },
-  { src: imgForBreed('pembroke-welsh-corgi'), breed: 'pembroke-welsh-corgi', caption: 'Watching the world go by' },
-  { src: imgForBreed('border-collie'), breed: 'border-collie', caption: 'Caught in a happy blur' },
-  { src: imgForBreed('golden-retriever'), breed: 'golden-retriever', caption: 'Furry hug, incoming' },
-  { src: imgForBreed('german-shepherd'), breed: 'german-shepherd', caption: 'Guardian on duty' },
-  { src: imgForBreed('boxer'), breed: 'boxer', caption: 'The happy tongue' },
-  { src: imgForBreed('french-bulldog'), breed: 'french-bulldog', caption: 'Basking in the sun' },
+  { src: breedImages['labrador-retriever'], breed: 'labrador-retriever', caption: 'Golden sunshine on the grass' },
+  { src: breedImages['golden-retriever'], breed: 'golden-retriever', caption: "A golden puppy's first adventure" },
+  { src: breedImages['german-shepherd'], breed: 'german-shepherd', caption: 'Watchful and alert' },
+  { src: breedImages['french-bulldog'], breed: 'french-bulldog', caption: 'The classic bat-ear grin' },
+  { src: breedImages['poodle'], breed: 'poodle', caption: 'Elegance in motion' },
+  { src: breedImages['beagle'], breed: 'beagle', caption: 'Nose to the ground' },
+  { src: breedImages['dachshund'], breed: 'dachshund', caption: 'Low rider on patrol' },
+  { src: breedImages['bulldog'], breed: 'bulldog', caption: 'Comfort is everything' },
+  { src: breedImages['border-collie'], breed: 'border-collie', caption: 'Eyes on the job' },
+  { src: breedImages['siberian-husky'], breed: 'siberian-husky', caption: 'Born for the trail' },
+  { src: breedImages['pembroke-welsh-corgi'], breed: 'pembroke-welsh-corgi', caption: 'Short legs, big heart' },
+  { src: breedImages['boxer'], breed: 'boxer', caption: 'Boxer joy, uncontained' },
+  { src: breedImages['shih-tzu'], breed: 'shih-tzu', caption: 'Imperial comfort' },
+  { src: breedImages['rottweiler'], breed: 'rottweiler', caption: 'Steady as stone' },
+  { src: breedImages['australian-shepherd'], breed: 'australian-shepherd', caption: 'The classic merle gaze' },
+  { src: breedImages['yorkshire-terrier'], breed: 'yorkshire-terrier', caption: 'Tiny and tenacious' },
+  { src: breedImages['labrador-retriever'], breed: 'labrador-retriever', caption: 'A pair of best friends' },
+  { src: breedImages['beagle'], breed: 'beagle', caption: 'Mid-run joy' },
+  { src: breedImages['pembroke-welsh-corgi'], breed: 'pembroke-welsh-corgi', caption: 'Watching the world go by' },
+  { src: breedImages['border-collie'], breed: 'border-collie', caption: 'Caught in a happy blur' },
+  { src: breedImages['golden-retriever'], breed: 'golden-retriever', caption: 'Furry hug, incoming' },
+  { src: breedImages['german-shepherd'], breed: 'german-shepherd', caption: 'Guardian on duty' },
+  { src: breedImages['boxer'], breed: 'boxer', caption: 'The happy tongue' },
+  { src: breedImages['french-bulldog'], breed: 'french-bulldog', caption: 'Basking in the sun' },
 ];

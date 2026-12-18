@@ -16,7 +16,7 @@ import BreedCard from '../components/BreedCard.jsx';
 import { breeds, getBreed } from '../data/breeds.js';
 import NotFound from './NotFound.jsx';
 
-const FALLBACK_IMG = 'https://placedog.net/show/id/fallback';
+const FALLBACK_IMG = '/images/dogs/placeholder.jpg';
 
 export default function BreedDetail() {
   const [imgError, setImgError] = useState(false);

@@ -10,7 +10,7 @@ const sizeColor = {
   Giant: 'bg-violet-100 text-violet-700',
 };
 
-const FALLBACK_IMG = 'https://placedog.net/show/id/fallback';
+const FALLBACK_IMG = '/images/dogs/placeholder.jpg';
 
 export default function BreedCard({ breed, index = 0 }) {
   const [imgError, setImgError] = useState(false);
