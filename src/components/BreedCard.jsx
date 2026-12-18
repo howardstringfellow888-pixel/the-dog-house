@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { Ruler, Clock, ArrowRight } from 'lucide-react';
+import { useState } from 'react';
 
 const sizeColor = {
   Toy: 'bg-pink-100 text-pink-700',
@@ -9,7 +10,10 @@ const sizeColor = {
   Giant: 'bg-violet-100 text-violet-700',
 };
 
+const FALLBACK_IMG = 'https://placedog.net/show/id/fallback';
+
 export default function BreedCard({ breed, index = 0 }) {
+  const [imgError, setImgError] = useState(false);
   return (
     <Link
       to={`/breeds/${breed.slug}`}
@@ -18,10 +22,11 @@ export default function BreedCard({ breed, index = 0 }) {
     >
       <div className="relative h-56 overflow-hidden">
         <img
-          src={breed.photo}
+          src={imgError ? FALLBACK_IMG : breed.photo}
           alt={breed.name}
           loading="lazy"
           className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
+          onError={() => setImgError(true)}
         />
         <span
           className={`chip absolute left-4 top-4 shadow-sm ${sizeColor[breed.size] || 'bg-cream-100 text-brown-700'}`}

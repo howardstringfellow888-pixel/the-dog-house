@@ -1,4 +1,5 @@
 import { Link, useParams } from 'react-router-dom';
+import { useState } from 'react';
 import {
   ChevronLeft,
   Ruler,
@@ -15,7 +16,10 @@ import BreedCard from '../components/BreedCard.jsx';
 import { breeds, getBreed } from '../data/breeds.js';
 import NotFound from './NotFound.jsx';
 
+const FALLBACK_IMG = 'https://placedog.net/show/id/fallback';
+
 export default function BreedDetail() {
+  const [imgError, setImgError] = useState(false);
   const { slug } = useParams();
   const breed = getBreed(slug);
 
@@ -40,9 +44,10 @@ export default function BreedDetail() {
             <Reveal>
               <div className="relative overflow-hidden rounded-[2rem] shadow-lift">
                 <img
-                  src={breed.photo}
+                  src={imgError ? FALLBACK_IMG : breed.photo}
                   alt={breed.name}
                   className="aspect-[4/3] w-full object-cover"
+                  onError={() => setImgError(true)}
                 />
                 <span className="chip absolute left-5 top-5 bg-white/90 text-brown-700 shadow-soft backdrop-blur-sm">
                   {breed.group}

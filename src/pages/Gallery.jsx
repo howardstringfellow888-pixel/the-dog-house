@@ -1,11 +1,14 @@
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useRef } from 'react';
 import { Camera, X, Filter } from 'lucide-react';
 import Reveal from '../components/Reveal.jsx';
 import { GALLERY_IMAGES, breeds } from '../data/breeds.js';
 
+const FALLBACK_IMG = 'https://placedog.net/show/id/fallback';
+
 export default function Gallery() {
   const [filter, setFilter] = useState('all');
   const [lightbox, setLightbox] = useState(null);
+  const lightboxError = useRef(false);
 
   const filtered = useMemo(() => {
     if (filter === 'all') return GALLERY_IMAGES;
@@ -124,9 +127,10 @@ export default function Gallery() {
               <X size={20} />
             </button>
             <img
-              src={lightbox.src}
+              src={lightboxError.current ? FALLBACK_IMG : lightbox.src}
               alt={lightbox.caption}
               className="max-h-[70vh] w-full object-contain bg-brown-950"
+              onError={() => { lightboxError.current = true; }}
             />
             <div className="p-6">
               <h3 className="font-display text-xl font-bold text-brown-900">
