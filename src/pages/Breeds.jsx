@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { Search, SlidersHorizontal, X, Dog } from 'lucide-react';
+import { Search, SlidersHorizontal, X, Dog, ChevronDown } from 'lucide-react';
 import BreedCard from '../components/BreedCard.jsx';
 import { breeds, SIZES, TEMPERAMENTS } from '../data/breeds.js';
 
@@ -22,6 +22,7 @@ export default function Breeds() {
   const [size, setSize] = useState('All');
   const [temperament, setTemperament] = useState('All');
   const [sort, setSort] = useState('popular');
+  const [mobileOpen, setMobileOpen] = useState(false);
 
   const results = useMemo(() => {
     let list = breeds.filter((b) => {
@@ -106,6 +107,21 @@ export default function Breeds() {
               )}
             </label>
 
+            {/* Mobile filter toggle */}
+            <button
+              onClick={() => setMobileOpen(!mobileOpen)}
+              className="btn-secondary lg:hidden flex items-center gap-2"
+              aria-expanded={mobileOpen}
+              aria-controls="mobile-filters"
+            >
+              <SlidersHorizontal size={18} />
+              <span className="hidden sm:inline">Filters</span>
+              <ChevronDown
+                size={18}
+                className={`transition-transform duration-300 ${mobileOpen ? 'rotate-180' : ''}`}
+              />
+            </button>
+
             <div className="flex flex-wrap items-center gap-3">
               <div className="flex items-center gap-2">
                 <SlidersHorizontal size={18} className="text-brown-500" aria-hidden="true" />
@@ -152,6 +168,62 @@ export default function Breeds() {
               </select>
             </div>
           </div>
+
+          {/* Mobile filters panel */}
+          <div
+            id="mobile-filters"
+            className={`lg:hidden overflow-hidden transition-all duration-300 ${
+              mobileOpen ? 'max-h-80 opacity-100' : 'max-h-0 opacity-0'
+            }`}
+          >
+            <div className="pt-3">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="text-xs font-semibold text-brown-600">Size:</span>
+                {SIZES.map((s) => (
+                  <button
+                    key={s}
+                    onClick={() => setSize(s)}
+                    className={`px-3 py-1 rounded-full text-xs font-semibold transition ${
+                      size === s
+                        ? 'bg-brown-500 text-cream-50'
+                        : 'bg-cream-100 text-brown-700 hover:bg-cream-200'
+                    }`}
+                  >
+                    {s}
+                  </button>
+                ))}
+                <button
+                  onClick={() => setSize('All')}
+                  className="px-2 py-1 rounded-full text-xs font-semibold bg-cream-100 text-brown-500 hover:bg-cream-200"
+                >
+                  Clear
+                </button>
+              </div>
+
+              <div className="mt-3 flex flex-wrap items-center gap-2">
+                <span className="text-xs font-semibold text-brown-600">Temperament:</span>
+                {TEMPERAMENTS.slice(0, 4).map((t) => (
+                  <button
+                    key={t}
+                    onClick={() => setTemperament(t)}
+                    className={`px-3 py-1 rounded-full text-xs font-semibold transition ${
+                      temperament === t
+                        ? 'bg-brown-500 text-cream-50'
+                        : 'bg-cream-100 text-brown-700 hover:bg-cream-200'
+                    }`}
+                  >
+                    {t}
+                  </button>
+                ))}
+                <button
+                  onClick={() => setTemperament('All')}
+                  className="px-2 py-1 rounded-full text-xs font-semibold bg-cream-100 text-brown-500 hover:bg-cream-200"
+                >
+                  Clear
+                </button>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -163,7 +235,7 @@ export default function Breeds() {
           </p>
 
           {results.length > 0 ? (
-            <div className="grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
               {results.map((b, i) => (
                 <BreedCard key={b.slug} breed={b} index={i} />
               ))}
@@ -180,7 +252,7 @@ export default function Breeds() {
                 No pups found
               </h2>
               <p className="mt-2 text-sm text-brown-700">
-                We couldn’t find a breed matching your filters. Try adjusting your
+                We couldn't find a breed matching your filters. Try adjusting your
                 search or clearing the filters.
               </p>
               {hasFilters && (

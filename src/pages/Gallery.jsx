@@ -1,5 +1,5 @@
-import { useState, useMemo, useRef } from 'react';
-import { Camera, X, Filter } from 'lucide-react';
+import { useState, useMemo, useRef, useEffect } from 'react';
+import { Camera, X, Filter, ChevronLeft, ChevronRight, SlidersHorizontal } from 'lucide-react';
 import Reveal from '../components/Reveal.jsx';
 import { GALLERY_IMAGES, breeds } from '../data/breeds.js';
 
@@ -9,6 +9,8 @@ export default function Gallery() {
   const [filter, setFilter] = useState('all');
   const [lightbox, setLightbox] = useState(null);
   const lightboxError = useRef(false);
+  const lightboxIndex = useRef(0);
+  const lightboxRef = useRef(null);
 
   const filtered = useMemo(() => {
     if (filter === 'all') return GALLERY_IMAGES;
@@ -19,6 +21,61 @@ export default function Gallery() {
     filter === 'all'
       ? 'All Pups'
       : breeds.find((b) => b.slug === filter)?.name || filter;
+
+  // Keyboard navigation for lightbox
+  useEffect(() => {
+    if (!lightbox) return;
+
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        setLightbox(null);
+      } else if (e.key === 'ArrowLeft') {
+        goPrev();
+      } else if (e.key === 'ArrowRight') {
+        goNext();
+      }
+    };
+
+    document.addEventListener('keydown', handleKeyDown);
+    return () => document.removeEventListener('keydown', handleKeyDown);
+  }, [lightbox]);
+
+  // Focus management for lightbox
+  useEffect(() => {
+    if (lightbox) {
+      lightboxRef.current?.focus();
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = '';
+    }
+
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [lightbox]);
+
+  const openLightbox = (item, index) => {
+    lightboxIndex.current = index;
+    setLightbox(item);
+  };
+
+  const closeLightbox = () => {
+    setLightbox(null);
+  };
+
+  const goPrev = () => {
+    if (filtered.length === 0) return;
+    const prevIndex = (lightboxIndex.current - 1 + filtered.length) % filtered.length;
+    lightboxIndex.current = prevIndex;
+    setLightbox(filtered[prevIndex]);
+  };
+
+  const goNext = () => {
+    if (filtered.length === 0) return;
+    const nextIndex = (lightboxIndex.current + 1) % filtered.length;
+    lightboxIndex.current = nextIndex;
+    setLightbox(filtered[nextIndex]);
+  };
 
   return (
     <div>
@@ -39,44 +96,63 @@ export default function Gallery() {
 
       {/* Filter bar */}
       <section className="sticky top-18 z-30 border-b border-cream-200 bg-cream-50/95 py-4 backdrop-blur-md">
-        <div className="container-x flex items-center gap-2 overflow-x-auto no-scrollbar">
-          <span className="flex items-center gap-1.5 text-sm font-bold text-brown-600 pr-2">
-            <Filter size={16} aria-hidden="true" /> Filter:
-          </span>
+        <div className="container-x">
+          {/* Mobile filter toggle */}
           <button
-            onClick={() => setFilter('all')}
-            className={`chip shrink-0 cursor-pointer transition ${
-              filter === 'all'
-                ? 'bg-brown-500 text-cream-50 shadow-soft'
-                : 'bg-cream-100 text-brown-700 hover:bg-cream-200'
-            }`}
+            onClick={() => {
+              const newOpen = !document.getElementById('mobile-filters')?.classList.contains('open');
+              document.getElementById('mobile-filters')?.classList.toggle('open', newOpen);
+            }}
+            className="btn-secondary mb-3 lg:mb-0 lg:hidden flex items-center gap-2"
+            aria-expanded="false"
+            aria-controls="mobile-filters"
           >
-            All Photos
+            <SlidersHorizontal size={18} />
+            <span>Filter</span>
           </button>
-          {breeds.map((b) => {
-            const count = GALLERY_IMAGES.filter((img) => img.breed === b.slug).length;
-            if (count === 0) return null;
-            return (
-              <button
-                key={b.slug}
-                onClick={() => setFilter(b.slug)}
-                className={`chip shrink-0 cursor-pointer transition ${
-                  filter === b.slug
-                    ? 'bg-brown-500 text-cream-50 shadow-soft'
-                    : 'bg-cream-100 text-brown-700 hover:bg-cream-200'
-                }`}
-              >
-                {b.name}
-              </button>
-            );
-          })}
+
+          <div
+            id="mobile-filters"
+            className="lg:flex lg:items-center lg:gap-2 overflow-x-auto no-scrollbar"
+          >
+            <span className="flex items-center gap-1.5 text-sm font-bold text-brown-600 pr-2 whitespace-nowrap">
+              <Filter size={16} aria-hidden="true" /> Filter:
+            </span>
+            <button
+              onClick={() => setFilter('all')}
+              className={`chip shrink-0 cursor-pointer transition ${
+                filter === 'all'
+                  ? 'bg-brown-500 text-cream-50 shadow-soft'
+                  : 'bg-cream-100 text-brown-700 hover:bg-cream-200'
+              }`}
+            >
+              All Photos
+            </button>
+            {breeds.map((b) => {
+              const count = GALLERY_IMAGES.filter((img) => img.breed === b.slug).length;
+              if (count === 0) return null;
+              return (
+                <button
+                  key={b.slug}
+                  onClick={() => setFilter(b.slug)}
+                  className={`chip shrink-0 cursor-pointer transition ${
+                    filter === b.slug
+                      ? 'bg-brown-500 text-cream-50 shadow-soft'
+                      : 'bg-cream-100 text-brown-700 hover:bg-cream-200'
+                  }`}
+                >
+                  {b.name} ({count})
+                </button>
+              );
+            })}
+          </div>
         </div>
       </section>
 
-      {/* Grid */}
+      {/* Results */}
       <section className="py-12">
         <div className="container-x">
-          <p className="mb-6 text-sm font-semibold text-brown-600">
+          <p className="mb-6 text-sm font-semibold text-brown-600" aria-live="polite">
             Showing {filtered.length} photos for {activeBreedName}
           </p>
 
@@ -84,8 +160,9 @@ export default function Gallery() {
             {filtered.map((item, i) => (
               <Reveal key={item.src + i} delay={(i % 8) * 50}>
                 <button
-                  onClick={() => setLightbox(item)}
+                  onClick={() => openLightbox(item, i)}
                   className="card group relative aspect-square w-full overflow-hidden text-left focus:outline-none focus-visible:ring-4 focus-visible:ring-brown-300/60"
+                  aria-label={`View ${item.caption}, ${breeds.find((b) => b.slug === item.breed)?.name || item.breed}`}
                 >
                   <img
                     src={item.src}
@@ -112,20 +189,43 @@ export default function Gallery() {
           role="dialog"
           aria-modal="true"
           aria-label={lightbox.caption}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-brown-900/80 p-4 backdrop-blur-md animate-fade-in"
-          onClick={() => setLightbox(null)}
+          tabIndex={-1}
+          ref={lightboxRef}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-brown-900/80 p-4 backdrop-blur-md"
+          onClick={closeLightbox}
         >
           <div
             className="relative max-h-[90vh] max-w-4xl overflow-hidden rounded-3xl bg-white shadow-lift"
             onClick={(e) => e.stopPropagation()}
           >
             <button
-              onClick={() => setLightbox(null)}
-              className="absolute right-4 top-4 z-10 grid h-10 w-10 place-items-center rounded-full bg-brown-900/75 text-cream-50 hover:bg-brown-900"
+              onClick={closeLightbox}
+              className="absolute right-4 top-4 z-10 grid h-10 w-10 place-items-center rounded-full bg-brown-900/75 text-cream-50 hover:bg-brown-900 focus:outline-none focus:ring-2 focus:ring-brown-300"
               aria-label="Close lightbox"
             >
               <X size={20} />
             </button>
+
+            {/* Navigation buttons */}
+            {filtered.length > 1 && (
+              <>
+                <button
+                  onClick={goPrev}
+                  className="absolute left-4 top-1/2 -translate-y-1/2 z-10 grid h-12 w-12 place-items-center rounded-full bg-brown-900/75 text-cream-50 hover:bg-brown-900 focus:outline-none focus:ring-2 focus:ring-brown-300"
+                  aria-label="Previous image"
+                >
+                  <ChevronLeft size={22} />
+                </button>
+                <button
+                  onClick={goNext}
+                  className="absolute right-4 top-1/2 -translate-y-1/2 z-10 grid h-12 w-12 place-items-center rounded-full bg-brown-900/75 text-cream-50 hover:bg-brown-900 focus:outline-none focus:ring-2 focus:ring-brown-300"
+                  aria-label="Next image"
+                >
+                  <ChevronRight size={22} />
+                </button>
+              </>
+            )}
+
             <img
               src={lightboxError.current ? FALLBACK_IMG : lightbox.src}
               alt={lightbox.caption}
@@ -142,6 +242,11 @@ export default function Gallery() {
                   {breeds.find((b) => b.slug === lightbox.breed)?.name || lightbox.breed}
                 </span>
               </p>
+              {filtered.length > 1 && (
+                <p className="mt-2 text-xs text-brown-500">
+                  Image {lightboxIndex.current + 1} of {filtered.length}
+                </p>
+              )}
             </div>
           </div>
         </div>

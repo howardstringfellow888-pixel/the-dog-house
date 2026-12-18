@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { PawPrint, Heart, Mail, Phone, MapPin } from 'lucide-react';
+import { PawPrint, Heart, Mail } from 'lucide-react';
 
 export default function Footer() {
   return (
@@ -32,6 +32,7 @@ export default function Footer() {
               ['/care', 'Dog Care'],
               ['/gallery', 'Gallery'],
               ['/about', 'About'],
+              ['/photo-credits', 'Photo Credits'],
             ].map(([to, label]) => (
               <li key={to}>
                 <Link to={to} className="transition hover:text-cream-50 hover:underline">
@@ -50,14 +51,6 @@ export default function Footer() {
             <li className="flex items-start gap-2.5">
               <Mail size={16} className="mt-0.5 text-accent-amber" aria-hidden="true" />
               <a href="mailto:hellobythedoghouseofficial@gmail.com" className="hover:text-cream-50 hover:underline">hellobythedoghouseofficial@gmail.com</a>
-            </li>
-            <li className="flex items-start gap-2.5">
-              <Phone size={16} className="mt-0.5 text-accent-amber" aria-hidden="true" />
-              +1 (555) 010-2020
-            </li>
-            <li className="flex items-start gap-2.5">
-              <MapPin size={16} className="mt-0.5 text-accent-amber" aria-hidden="true" />
-              12 Woofington Lane, Barkville
             </li>
           </ul>
         </div>

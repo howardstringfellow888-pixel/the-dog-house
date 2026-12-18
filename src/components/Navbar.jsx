@@ -8,6 +8,7 @@ const links = [
   { to: '/care', label: 'Dog Care' },
   { to: '/gallery', label: 'Gallery' },
   { to: '/about', label: 'About' },
+  { to: '/photo-credits', label: 'Photo Credits' },
 ];
 
 export default function Navbar() {
@@ -82,8 +83,8 @@ export default function Navbar() {
 
       {/* Mobile drawer */}
       <div
-        className={`overflow-hidden transition-all duration-300 md:hidden ${
-          open ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'
+        className={`transition-all duration-300 md:hidden ${
+          open ? 'max-h-96 opacity-100 translate-y-0' : 'max-h-0 opacity-0 translate-y-4'
         }`}
       >
         <ul className="container-x flex flex-col gap-1 pb-4">
@@ -93,7 +94,7 @@ export default function Navbar() {
                 to={l.to}
                 end={l.to === '/'}
                 className={({ isActive }) =>
-                  `block rounded-2xl px-4 py-3 font-display font-semibold transition ${
+                  `block rounded-2xl px-4 py-3 font-display font-semibold transition-transform duration-300 ${
                     isActive
                       ? 'bg-brown-500 text-cream-50'
                       : 'text-brown-700 hover:bg-cream-200'

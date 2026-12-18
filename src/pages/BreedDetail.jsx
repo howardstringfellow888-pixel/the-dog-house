@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import Reveal from '../components/Reveal.jsx';
 import BreedCard from '../components/BreedCard.jsx';
+import Meta from '../components/Meta.jsx';
 import { breeds, getBreed } from '../data/breeds.js';
 import NotFound from './NotFound.jsx';
 
@@ -29,8 +30,24 @@ export default function BreedDetail() {
     .filter((b) => b.slug !== breed.slug && b.size === breed.size)
     .slice(0, 3);
 
+  const metaSchema = {
+    "@context": "https://schema.org",
+    "@type": "Animal",
+    "name": breed.name,
+    "image": breed.photo,
+    "description": breed.description,
+    "keyword": [breed.name, ...breed.temperament, breed.size, breed.group],
+    "breed": breed.name
+  };
+
   return (
-    <div>
+    <>
+      <Meta
+        title={`${breed.name} - Breed Profile | The Dog House`}
+        description={`${breed.name}: ${breed.description.slice(0, 120)}... Learn about size, weight, temperament, and care needs for this ${breed.group} breed.`}
+        schemaData={metaSchema}
+      />
+      <div>
       <section className="bg-gradient-to-b from-cream-100 to-cream-50 pb-16 pt-10">
         <div className="container-x">
           <Link
@@ -162,6 +179,7 @@ export default function BreedDetail() {
           </div>
         </section>
       )}
-    </div>
+      </div>
+    </>
   );
 }

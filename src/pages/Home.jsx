@@ -47,9 +47,9 @@ const careCards = [
 ];
 
 const heroPhotos = [
-  'https://images.unsplash.com/photo-1552053831-71594a27632d?auto=format&fit=crop&w=700&q=70',
-  'https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?auto=format&fit=crop&w=700&q=70',
-  'https://images.unsplash.com/photo-1561037404-61cd46aa615b?auto=format&fit=crop&w=700&q=70',
+  '/images/dogs/hero-1.jpg',
+  '/images/dogs/hero-2.jpg',
+  '/images/dogs/hero-3.jpg',
 ];
 
 export default function Home() {
@@ -145,8 +145,8 @@ export default function Home() {
           <Reveal className="order-2 lg:order-1">
             <div className="relative overflow-hidden rounded-[2rem] shadow-lift">
               <img
-                src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&w=900&q=70"
-                alt="Two dogs walking together"
+                src="/images/dogs/welcome.jpg"
+                alt="A happy golden dog"
                 className="aspect-[4/3] w-full object-cover"
                 loading="lazy"
               />

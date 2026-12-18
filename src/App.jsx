@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { Routes, Route, useLocation } from 'react-router-dom';
 import Navbar from './components/Navbar.jsx';
 import Footer from './components/Footer.jsx';
@@ -9,6 +9,7 @@ import Care from './pages/Care.jsx';
 import Gallery from './pages/Gallery.jsx';
 import About from './pages/About.jsx';
 import NotFound from './pages/NotFound.jsx';
+import PhotoCredits from './pages/PhotoCredits.jsx';
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -31,6 +32,7 @@ export default function App() {
           <Route path="/care" element={<Care />} />
           <Route path="/gallery" element={<Gallery />} />
           <Route path="/about" element={<About />} />
+          <Route path="/photo-credits" element={<PhotoCredits />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>

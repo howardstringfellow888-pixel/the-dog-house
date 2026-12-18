@@ -41,9 +41,8 @@ const sections = [
     title: 'Grooming information',
     intro:
       'Regular grooming keeps coats healthy, skin comfortable, and lets you spot small problems early. How much grooming your dog needs depends largely on their coat type.',
-    image:
-      'https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?auto=format&fit=crop&w=900&q=70',
-    imageAlt: 'A dog being brushed',
+    image: '/images/dogs/grooming.jpg',
+    imageAlt: 'A dog being gently brushed with a grooming tool',
     tips: [
       'Brush long or double coats 3–4 times a week; short coats once a week.',
       'Bathe every 4–8 weeks using dog-specific shampoo, never human shampoo.',
@@ -64,9 +63,8 @@ const sections = [
     title: 'Exercise recommendations',
     intro:
       'Exercise keeps dogs physically fit, mentally stimulated, and behaviorally balanced. Match activity to your dog’s breed, age, and energy level.',
-    image:
-      'https://images.unsplash.com/photo-1530281700549-e82e7bf110d6?auto=format&fit=crop&w=900&q=70',
-    imageAlt: 'A dog running happily',
+    image: '/images/dogs/exercise.jpg',
+    imageAlt: 'A Tibetan terrier running outdoors with tongue sticking out',
     tips: [
       'Aim for at least 30–60 minutes of activity daily for most adult dogs.',
       'High-energy breeds (herders, retrievers) need more — often 90 minutes+.',

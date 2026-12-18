@@ -37,8 +37,8 @@ export default function About() {
           <Reveal>
             <div className="relative overflow-hidden rounded-[2rem] shadow-lift">
               <img
-                src="https://images.unsplash.com/photo-1543466835-00a7907e9de1?auto=format&fit=crop&w=900&q=70"
-                alt="A golden retriever hugging someone"
+                src="/images/dogs/about-hero.jpg"
+                alt="A happy golden dog"
                 className="aspect-[4/3] w-full object-cover"
                 loading="lazy"
               />
